@@ -319,6 +319,13 @@
   W.avaliarTema = (t) => { const T = W.ler(S.docs[t.id]); T.etqTexto = S.docs[t.id].etq && S.docs[t.id].etq.texto; t.exs.forEach((e) => { const antes = S.res[e.n], r = W.corrigir(e, T, S.ini[t.id]); S.res[e.n] = r; if (antes && antes[0] !== 'ok' && r[0] === 'ok' && W.parabens) W.parabens(e); }); };
   W.avaliar = () => { W.avaliarTema(W.tema()); if (W.painelStatus) W.painelStatus(); };
   W.recomecar = (id) => { const t = W.AULAS[S.aula].temas.find((x) => x.id === id); S.docs[id] = t.doc(); delete pilha[id]; delete refaz[id]; };
+  W.recomecarAula = () => {
+    const temas = W.AULAS[S.aula].temas;
+    clearTimeout(tm); tm = null; S.id = 'ini'; // a tela aberta não pode regravar o documento antigo
+    temas.forEach((t) => W.recomecar(t.id));
+    S.nome = ''; S.res = {}; temas.forEach(W.avaliarTema);
+    W.salvar();
+  };
   W.iniPilha = () => { W.captura(); if (!(pilha[S.id] || []).length) empilha(); };
 
   // ---------- caneta (aba Desenhar) ----------

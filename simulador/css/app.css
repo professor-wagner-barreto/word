@@ -115,6 +115,7 @@ p[data-li=bullet]::before { content: "•"; position: absolute; margin-left: -.6
 .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 40px; margin-top: 10px; }
 .tms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 20px; } .tms button { text-align: left; border: 1px solid #d5dce8; background: #fff; border-radius: 8px; padding: 12px 14px; cursor: pointer; font-size: 14px; } .tms button:hover { border-color: var(--az); } .tms span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .pg { margin: 12px 0 18px; font-size: 16px; } .pg .big { font-size: 26px; color: #2e7d32; margin-right: 4px; } .pg .big + .big, .pg .big:nth-of-type(2) { margin-left: 22px; } .bar { height: 12px; background: #dfe5ec; border-radius: 6px; overflow: hidden; margin-top: 6px; max-width: 480px; } .bar i { display: block; height: 100%; background: #43a047; }
+.recomeco { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
 .prog { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; margin-bottom: 14px; } .prog th { background: #1F4E79; color: #fff; text-align: left; padding: 8px 10px; } .prog td { border: 1px solid #ccd5df; padding: 6px 10px; } .prog tbody tr { cursor: pointer; } .prog tbody tr:hover { background: #f2f7fd; } .prog td.ok { color: #14602b; font-weight: 600; } .prog td.err { color: #9c1c14; }
 
 /* rodapé do programa */
