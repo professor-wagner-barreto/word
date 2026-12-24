@@ -491,7 +491,7 @@
             'O campo aparece como «Nome». Não digite as setas: insira pelo botão.',
           ]],
           ['A lista', [
-            'É uma planilha com uma linha para cada pessoa e títulos na primeira linha: Nome, Curso, Data. A lista Lista_Alunos.xlsx está no site.',
+            'É uma planilha com uma linha para cada pessoa e títulos na primeira linha: Nome, Curso, Data. No simulador, a lista Lista_Alunos.xlsx já está pronta para usar.',
             'No Google Docs: não há mala direta própria. Faça este tema no simulador ou no Word.',
           ]],
         ],

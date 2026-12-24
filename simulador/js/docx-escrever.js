@@ -1,5 +1,5 @@
 /* Gera o arquivo Word (.docx) da aula: teoria, exercícios, áreas de prática e tabela de progresso.
-   Usado no botão "Baixar meu trabalho" e para gerar os arquivos reserva. */
+   Usado no botão "Baixar meu trabalho" e para gerar os arquivos do professor. */
 (function () {
   'use strict';
   const W = window.W;
@@ -62,11 +62,9 @@
     let corpo = ''; const logo = await foto(new URL('../img/logo-wbarreto.svg', location.href).href, 198, 50);
     const G = [tw(8.1), tw(9.2)];
     corpo += `<w:p><w:pPr><w:pStyle w:val="WBTexto"/></w:pPr>${figura(logo, 198, 50, 'Logo WBarreto')}</w:p>` + P('WBTitulo', A.titulo + (op.professor ? ' · PROFESSOR' : '')) + P('WBContato', W.CONTATO) + P('WBTexto', 'Aluno: ' + (S.nome && !op.novo ? S.nome : '______________________________________'));
-    corpo += P('WBSub', 'Como usar este arquivo') + ['Se aparecer a faixa amarela Modo de Exibição Protegido, clique em Habilitar Edição.', 'Cada tema tem uma folha com o conceito e os exercícios. Logo depois vem a Área de prática, onde você faz o que foi pedido.', 'Não apague os títulos "TEMA" e "Área de prática": eles servem para a correção encontrar os seus exercícios.', 'Salve o arquivo (Ctrl+B no Word em português).'].map((l, i) => P('WBTexto', `${i + 1}. ${l}`)).join('');
-    const lc = rel('hyperlink', 'https://professor-wagner-barreto.github.io/word/conferir/', true);
-    corpo += `<w:p><w:pPr><w:pStyle w:val="WBTexto"/></w:pPr><w:r>${t('5. Para corrigir, envie o arquivo em ')}</w:r><w:hyperlink r:id="${lc}" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr>${t('professor-wagner-barreto.github.io/word/conferir')}</w:r></w:hyperlink><w:r>${t('. A página mostra o que está certo, errado ou pendente e devolve o arquivo com a tabela de progresso preenchida.')}</w:r></w:p>`;
-    corpo += P('WBSub', 'O que significa cada status') + W.LEGENDA.map(([a, b]) => P('WBTexto', `${a}: ${b}.`)).join('') + P('WBTexto', 'Enquanto você não envia o arquivo, tudo aparece como pendente: o Word não corrige sozinho.');
-    corpo += P('WBDocs', 'No Google Docs: envie o arquivo para o Google Drive e abra com o Documentos Google. Alguns temas só existem no Word e estão avisados em verde. Para corrigir: Arquivo > Fazer download > Microsoft Word (.docx).');
+    corpo += P('WBSub', 'Como usar este arquivo') + ['Se aparecer a faixa amarela Modo de Exibição Protegido, clique em Habilitar Edição.', 'Cada tema tem uma folha com o conceito e os exercícios. Logo depois vem a Área de prática, onde você faz o que foi pedido.', 'Salve o arquivo (Ctrl+B no Word em português).'].map((l, i) => P('WBTexto', `${i + 1}. ${l}`)).join('');
+    corpo += P('WBSub', 'O que significa cada status') + W.LEGENDA.map(([a, b]) => P('WBTexto', `${a}: ${b}.`)).join('') + P('WBTexto', 'O Word não corrige sozinho: a situação de cada exercício é a que estava no simulador quando este arquivo foi gerado.');
+    corpo += P('WBDocs', 'No Google Docs: envie o arquivo para o Google Drive e abra com o Documentos Google. Alguns temas só existem no Word e estão avisados em verde.');
     if (op.professor && op.roteiro) corpo += P('WBSub', 'Roteiro da aula (210 min)', { p: '<w:pageBreakBefore/>' }) + tab([tw(1.4), tw(3.6), tw(7), tw(5.3)], [['Min', 'Bloco', 'O que fazer', 'Atenção'], ...op.roteiro].map((r, i) => `<w:tr>${i ? '<w:trPr><w:cantSplit/></w:trPr>' : '<w:trPr><w:tblHeader/></w:trPr>'}${r.map((c, k) => cel([tw(1.4), tw(3.6), tw(7), tw(5.3)][k], P('WBTexto', String(c), { r: i && k !== 1 ? '' : `<w:b/>${i ? '' : '<w:color w:val="FFFFFF"/>'}` }), i ? '' : '1F4E79')).join('')}</w:tr>`), true) + '<w:p/>';
     corpo += await fimSecao(null, TEO);
     let cor = null, zoom = 100, borda = false;
