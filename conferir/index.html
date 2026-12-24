@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferir arquivo do Word · WBarreto</title>
+<meta name="description" content="Envie o arquivo .docx da aula e veja o que está correto, errado ou pendente. O arquivo não sai do seu computador.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#0f172a; --muted:#5b6474; --line:#e3e7ee; --bg:#f4f6fa; --dark:#0b0d12; --accent:#1d6fe0; }
+  * { box-sizing:border-box; } [hidden] { display:none !important; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { background:var(--dark); color:#fff; padding:18px 20px; } .wrap { max-width:960px; margin:0 auto; } header .wrap { display:flex; align-items:center; gap:18px; flex-wrap:wrap; } header img { height:44px; display:block; } header a { color:rgba(255,255,255,.8); text-decoration:none; font-size:.92rem; } header a:hover { text-decoration:underline; } header nav { margin-left:auto; display:flex; gap:18px; }
+  main { padding:30px 20px 60px; } h1 { font-size:1.8rem; margin:0 0 6px; } .lead { color:var(--muted); margin:0 0 22px; max-width:680px; }
+  .solte { display:block; background:#fff; border:2px dashed #9db4d6; border-radius:14px; padding:38px 20px; text-align:center; cursor:pointer; } .solte:hover, .solte.on { border-color:var(--accent); background:#eef4fe; } .solte b { display:block; font-size:1.15rem; } .solte input { position:absolute; opacity:0; width:1px; height:1px; } .solte:focus-within { outline:3px solid #93b8f5; }
+  .msg { margin-top:18px; padding:14px 18px; border-radius:10px; background:#fdeceb; color:#8f1a13; }
+  .res { margin-top:26px; } .placar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; margin-bottom:14px; } .big { font-size:1.9rem; font-weight:700; color:#2e7d32; } .bar { flex:1 1 220px; height:12px; background:#dfe5ec; border-radius:6px; overflow:hidden; } .bar i { display:block; height:100%; background:#43a047; }
+  .rol { overflow-x:auto; } table { width:100%; border-collapse:collapse; background:#fff; font-size:.95rem; } th { background:#1F4E79; color:#fff; text-align:left; padding:9px 11px; } td { border:1px solid #ccd5df; padding:7px 11px; vertical-align:top; } td.ok { color:#14602b; font-weight:600; } td.err { color:#9c1c14; }
+  .btn { border:0; background:var(--accent); color:#fff; font:600 1rem system-ui,sans-serif; padding:12px 18px; border-radius:10px; cursor:pointer; } .btn:hover { background:#1557b3; }
+  .nota { color:var(--muted); font-size:.92rem; margin-top:14px; } footer { border-top:1px solid var(--line); padding:20px; color:var(--muted); font-size:.85rem; background:#fff; } footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="../img/logo-wbarreto-branco.svg" alt="WBarreto"><nav><a href="../">Curso de Word</a><a href="https://professor-wagner-barreto.github.io/">← Página inicial</a></nav></div></header>
+<main><div class="wrap">
+  <h1>Conferir meu arquivo do Word</h1>
+  <p class="lead">Escolha o arquivo .docx da Aula 1 ou da Aula 2 que você preencheu. A correção é feita aqui no navegador: o arquivo não é enviado para nenhum lugar.</p>
+  <label class="solte" id="solte"><b>Escolher arquivo .docx</b>ou solte o arquivo aqui<input type="file" id="arq" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+  <div class="msg" id="msg" role="alert" hidden></div>
+  <section class="res" id="res" hidden aria-live="polite">
+    <h2 id="tit"></h2>
+    <div class="placar"><span><span class="big" id="n"></span> <span id="de"></span></span><span class="big" id="pc"></span><div class="bar"><i id="barra"></i></div></div>
+    <p><button class="btn" id="baixar" type="button">Baixar o arquivo com a tabela de progresso preenchida</button></p>
+    <div class="rol"><table><thead><tr><th>Nº</th><th>Exercício</th><th>Tema</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="nota" id="nota"></p>
+  </section>
+</div></main>
+<footer><div class="wrap">Prof. Wagner Barreto · Dúvidas? <a href="tel:+5544999782969">(44) 99978-2969</a></div></footer>
+<noscript><p style="padding:20px">Esta página precisa de JavaScript ativado.</p></noscript>
+<script src="../simulador/vendor/jszip.min.js"></script>
+<script src="../simulador/js/modelo.js"></script>
+<script src="../simulador/js/imagens.js"></script>
+<script src="../simulador/js/aulas.js"></script>
+<script src="../simulador/js/docx-ler.js"></script>
+<script>
+(function () {
+  const $ = (i) => document.getElementById(i), W = window.W; let atual = null;
+  const erro = (t) => { $('msg').textContent = t; $('msg').hidden = !t; if (t) $('res').hidden = true; };
+  async function conferir(f) {
+    erro(''); $('res').hidden = true;
+    if (!/\.docx$/i.test(f.name)) return erro('Este arquivo não é .docx. No Word: Arquivo > Salvar como > Documento do Word. No Google Docs: Arquivo > Fazer download > Microsoft Word (.docx).');
+    let lido; try { lido = await W.lerDocx(await f.arrayBuffer()); } catch (e) { console.error(e); return erro(e.message === 'nao-e-da-aula' ? 'Não reconheci este arquivo como o material da Aula 1 ou da Aula 2. Use o arquivo baixado no site do curso e não apague o título PROGRESSO.' : 'Não consegui ler o arquivo. Confira se ele abre normalmente no Word e tente de novo.'); }
+    let orig; try { const r = await fetch(`../arquivos/Word${lido.aula}_Aluno.docx`); if (!r.ok) throw new Error(r.status); orig = await W.lerDocx(await r.arrayBuffer()); } catch (e) { console.error(e); return erro('Não consegui carregar o arquivo original da aula para comparar. Verifique a internet e tente de novo.'); }
+    const res = W.corrigirDocx(lido, orig); atual = { lido, res, nome: f.name }; const L = Object.values(res), ok = L.filter((r) => r[0] === 'ok').length, man = L.filter((r) => r[0] === 'manual').length, pc = Math.round(ok / L.length * 100);
+    $('tit').textContent = W.AULAS[lido.aula].titulo; $('n').textContent = ok; $('de').textContent = `de ${L.length} exercícios`; $('pc').textContent = pc + '%'; $('barra').style.width = pc + '%'; const tb = $('tb'); tb.innerHTML = '';
+    W.AULAS[lido.aula].temas.forEach((t) => t.exs.forEach((e) => { const tr = document.createElement('tr'); [e.n, e.nome, t.nome, W.statusTxt(res[e.n])].forEach((x, i) => { const td = document.createElement('td'); td.textContent = x; if (i === 3) td.className = res[e.n][0]; tr.append(td); }); tb.append(tr); }));
+    $('nota').textContent = man ? `${man} exercício(s) abrem outro documento no Word, por isso o professor confere na tela.` : ''; $('res').hidden = false; $('res').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('arq').onchange = (e) => { if (e.target.files[0]) conferir(e.target.files[0]); e.target.value = ''; };
+  const s = $('solte'); ['dragover', 'dragenter'].forEach((k) => s.addEventListener(k, (e) => { e.preventDefault(); s.classList.add('on'); })); ['dragleave', 'drop'].forEach((k) => s.addEventListener(k, () => s.classList.remove('on'))); s.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) conferir(e.dataTransfer.files[0]); });
+  $('baixar').onclick = async () => { const b = await W.preencherDocx(atual.lido, atual.res), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = atual.nome.replace(/\.docx$/i, '') + '_corrigido.docx'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+})();
+</script>
+</body>
+</html>

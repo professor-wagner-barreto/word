@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Texto · WBarreto</title>
+<meta name="description" content="Simulador de editor de texto no navegador, no padrão do Word, com correção automática dos exercícios.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="brand" href="../" title="Voltar para o site do curso"><img src="../img/logo-wbarreto-compacto-branco.svg" alt="WBarreto" height="26"></a>
+    <span class="sep"></span>
+    <span class="appname">Simulador de Texto</span>
+    <span class="docname" id="docname">Carregando…</span>
+    <span class="savestate" id="savestate" title="Seu trabalho fica salvo neste navegador">● Salvo neste navegador</span>
+    <span class="grow"></span>
+    <nav class="aulas"><a href="?aula=1" id="lnk1">Aula 1</a><a href="?aula=2" id="lnk2">Aula 2</a></nav>
+    <a class="topbtn" href="../">Site do curso</a>
+    <a class="topbtn" href="https://professor-wagner-barreto.github.io/" title="Página inicial do professor">← Página inicial</a>
+  </header>
+  <div class="ribbon">
+    <div class="rtabs" id="rtabs" role="tablist"></div>
+    <div class="rbody" id="rbody"></div>
+  </div>
+  <div class="main" id="main">
+    <aside id="painel" class="painel" aria-label="Conceito e exercícios"></aside>
+    <aside id="nav" class="navp" hidden></aside>
+    <div id="area" class="area" tabindex="-1">
+      <div id="regua" class="regua"></div>
+      <div class="mesa"><div id="folhas"></div><div id="coments" class="coments" hidden></div></div>
+    </div>
+  </div>
+  <div id="cheia" class="cheia" hidden></div>
+  <div class="sheetbar">
+    <button type="button" id="tab-prev" title="Temas anteriores">‹</button>
+    <button type="button" id="tab-next" title="Próximos temas">›</button>
+    <div id="tabs" class="tabs"></div>
+  </div>
+  <footer class="status">
+    <span id="paginas"></span>
+    <span class="contato">Prof. Wagner Barreto · Contato: <a href="tel:+5544999782969">(44) 99978-2969</a></span>
+    <span id="placar" class="stats"></span>
+    <span class="zoom"><button type="button" id="zmenos" title="Reduzir">−</button><span id="zoomv">100%</span><button type="button" id="zmais" title="Ampliar">+</button></span>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px">O simulador precisa de JavaScript ativado.</p></noscript>
+<script src="vendor/jszip.min.js"></script>
+<script src="js/modelo.js"></script>
+<script src="js/imagens.js"></script>
+<script src="js/aulas.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/comandos.js"></script>
+<script src="js/docx-escrever.js"></script>
+<script src="js/tela.js"></script>
+</body>
+</html>
