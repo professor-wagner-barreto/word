@@ -1,4 +1,4 @@
-# Curso de Word · WBarreto (material do aluno)
+# Curso de Edição de Textos · WBarreto (material do aluno)
 
 Site publicado pelo GitHub Pages a partir da branch `main` (pasta raiz):
 https://professor-wagner-barreto.github.io/word/
