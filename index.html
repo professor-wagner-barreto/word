@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curso de Word · WBarreto</title>
-<meta name="description" content="Curso de Word: pratique edição de textos no simulador online, com correção automática. Também funciona no Word e no Google Docs.">
+<title>Curso de Edição de Textos · WBarreto</title>
+<meta name="description" content="Curso de Edição de Textos: pratique Word no simulador online, com correção automática.">
 <style>
   :root {
     --ink: #0f172a; --muted: #5b6474; --line: #e3e7ee; --bg: #f4f6fa;
@@ -56,27 +56,12 @@
   section { margin-top: 56px; }
   section h2.t { font-size: 1.4rem; margin: 0 0 6px; }
   section p.lead { margin: 0 0 22px; color: var(--muted); }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
-  .steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 12px;
-              padding: 16px 18px 16px 64px; position: relative; }
-  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 14px; width: 30px; height: 30px;
-                      border-radius: 50%; background: var(--dark); color: #fff; font-weight: 700;
-                      display: grid; place-items: center; font-size: .9rem; }
-  .alt { margin-top: 14px; font-size: .95rem; color: var(--muted); }
 
   .legend { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .lg { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: .95rem; }
   .lg b { display: block; margin-bottom: 2px; }
   .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
 
-  .two { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-  .panel h3 { margin: 0 0 4px; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
-  .panel .sub { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
-  .panel .steps li { background: var(--bg); border-color: transparent; }
-  .badge { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px;
-           border-radius: 6px; color: #fff; }
-  .badge.xl { background: #1d6f42; } .badge.gs { background: #188038; }
   .diff { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;
           grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .diff li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: .93rem; }
@@ -88,21 +73,15 @@
   footer { border-top: 1px solid var(--line); padding: 24px 20px; color: var(--muted); font-size: .85rem; background: #fff; }
   footer small { font-size: .8rem; }
   footer a { color: var(--brand, #1d6fe0); }
+  .zap { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; vertical-align:bottom; }
+  .zap svg { width:1.25em; height:1.25em; flex:none; }
   footer .aviso { margin-top: 12px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
-  a.btn.sec { background: transparent; color: var(--accent); border: 1px solid #cfdcf3; padding: 9px 14px; font-weight: 600; font-size: .9rem; margin-top: 10px; }
-  a.btn.sec:hover { background: #eef4fe; transform: none; }
   .small { font-size: .85rem; color: var(--muted); margin-top: 8px; text-align: center; }
   .feat { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .feat div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: .95rem; }
   .feat b { display: block; margin-bottom: 4px; }
-  details.alt-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
-  details.alt-box[open] { padding-bottom: 20px; }
-  details.alt-box summary { cursor: pointer; font-weight: 600; padding: 14px 0; list-style: none; }
-  details.alt-box summary::-webkit-details-marker { display: none; }
-  details.alt-box summary::before { content: "▸ "; color: var(--accent); }
-  details.alt-box[open] summary::before { content: "▾ "; }
   .shot { margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(15,23,42,.08); }
   .shot img { display: block; width: 100%; height: auto; }
 </style>
@@ -114,7 +93,7 @@
     <a class="home" href="https://professor-wagner-barreto.github.io/">← Página inicial</a>
     <div class="brand">
       <img src="img/logo-wbarreto-branco.svg" alt="WBarreto">
-      <span>Curso de Word</span>
+      <span>Curso de Edição de Textos</span>
     </div>
     <h1>Pratique edição de textos direto no navegador</h1>
     <p>Abra a aula no simulador, que segue a tela do Word, e faça os exercícios. A correção aparece na hora, ao lado do documento. Não precisa instalar nada nem criar conta.</p>
@@ -141,7 +120,6 @@
         </ul>
         <div class="meta">32 exercícios com correção automática</div>
         <a class="btn" href="simulador/?aula=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg> Abrir a Aula 1 no simulador</a>
-        <a class="btn sec" href="arquivos/Word1_Aluno.docx" download="Word_Aula1.docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Baixar .docx (reserva)</a>
       </article>
       <article class="card">
         <span class="tag">Aula 2</span>
@@ -154,7 +132,6 @@
         </ul>
         <div class="meta">36 exercícios com correção automática</div>
         <a class="btn" href="simulador/?aula=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg> Abrir a Aula 2 no simulador</a>
-        <a class="btn sec" href="arquivos/Word2_Aluno.docx" download="Word_Aula2.docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Baixar .docx (reserva)</a>
       </article>
     </div>
 
@@ -182,47 +159,13 @@
         <div><b>O que não tem</b>É um simulador para aprender, não o Word completo. Botões apagados existem no Word, mas não são usados nestas aulas.</div>
       </div>
     </section>
-
-    <section>
-      <h2 class="t">Plano B: usar o arquivo no Word ou no Google Docs</h2>
-      <p class="lead">Se o simulador não abrir, ou se o professor pedir, baixe o arquivo .docx da aula. O Word não corrige sozinho: quando terminar, envie o arquivo na página de correção.</p>
-      <p><a class="btn" href="conferir/" style="max-width:420px">✅ Conferir meu arquivo .docx</a></p>
-      <details class="alt-box">
-        <summary>Passo a passo para abrir, fazer e conferir</summary>
-        <div class="two">
-        <div class="panel">
-          <h3><span class="badge" style="background:#185abd">Word</span> Microsoft Word</h3>
-          <p class="sub">Word 2016 ou mais novo. É a melhor opção para mala direta, envelopes e etiquetas.</p>
-          <ol class="steps">
-            <li>Baixe o arquivo da aula e abra com um clique duplo.</li>
-            <li>Se aparecer a faixa amarela <strong>Modo de Exibição Protegido</strong>, clique em <strong>Habilitar Edição</strong>.</li>
-            <li>Leia a folha do tema e faça os exercícios na <strong>Área de prática</strong> logo depois. Não apague esses títulos.</li>
-            <li>Salve e envie na página <a href="conferir/">Conferir meu arquivo</a>. Ela mostra o resultado e devolve o arquivo com a tabela de progresso preenchida.</li>
-          </ol>
-          <p class="alt">Para a mala direta da Aula 2, baixe também a <a href="arquivos/Lista_Alunos.xlsx" download>Lista_Alunos.xlsx</a>.</p>
-        </div>
-        <div class="panel">
-          <h3><span class="badge" style="background:#1a73e8">Docs</span> Google Docs</h3>
-          <p class="sub">Funciona no navegador, com uma conta Google. Alguns temas só existem no Word.</p>
-          <ol class="steps">
-            <li>Envie o arquivo para o <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a> e abra com o <strong>Documentos Google</strong>.</li>
-            <li>Faça os exercícios seguindo as linhas verdes <span class="green">No Google Docs:</span>.</li>
-            <li>Use <strong>Arquivo › Fazer download › Microsoft Word (.docx)</strong>.</li>
-            <li>Envie o arquivo baixado na página <a href="conferir/">Conferir meu arquivo</a>.</li>
-          </ol>
-          <p class="alt">Borda de página, mala direta, envelopes, etiquetas e legenda automática não existem no Google Docs. Faça esses no simulador.</p>
-        </div>
-      </div>
-      </details>
-      <div class="note">A correção do arquivo é feita dentro do seu navegador. <strong>O arquivo não é enviado para nenhum lugar.</strong></div>
-    </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>WBarreto · Curso de Word<br><small>Prof. Wagner Barreto, mestre em Propriedade Intelectual e Transferência de Tecnologia para a Inovação</small></span>
-    <span>Dúvidas? Fale com o professor: <a href="tel:+5544999782969">(44) 99978-2969</a></span>
+    <span>WBarreto · Curso de Edição de Textos<br><small>Prof. Wagner Barreto, mestre em Propriedade Intelectual e Transferência de Tecnologia para a Inovação</small></span>
+    <span>Dúvidas? Fale com o professor: <a class="zap" href="https://wa.me/5544999782969" target="_blank" rel="noopener" title="Conversar no WhatsApp" aria-label="Conversar no WhatsApp: (44) 99978-2969"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>(44) 99978-2969</a></span>
     <a href="https://professor-wagner-barreto.github.io/">← Página inicial</a>
   </div>
   <div class="wrap aviso"><small>Site independente, sem vínculo com a Microsoft ou o Google. Excel, Word e Microsoft são marcas da Microsoft; Google Planilhas e Google Docs são marcas do Google.</small></div>
