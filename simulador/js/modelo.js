@@ -93,7 +93,7 @@
     blocks: blocos(W.htmlEl(D.corpo)), cab: blocos(W.htmlEl(D.cab)), rod: blocos(W.htmlEl(D.rod)),
     notas: Object.fromEntries(Object.entries(D.notas).map(([k, v]) => [k, W.norm(W.htmlEl(v).textContent)])), com: D.com,
     pg: D.pg, est: D.est, env: D.env, etq: !!D.etq, mala: D.mala ? { tipo: D.mala.tipo, lista: !!D.mala.lista, fim: !!D.mala.fim } : null,
-    tinta: D.tinta.length, zoom: D.zoom,
+    tinta: D.tinta.length, zoom: D.zoom, ign: D.ign || [],
   });
 
   // ---------- árvore -> visão para a correção ----------

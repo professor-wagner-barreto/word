@@ -278,7 +278,7 @@
       if (i < pags.length - 1) clone('rod', `top:${b - 47}px;transform:translateY(-100%)`);
     });
     f.querySelectorAll(':scope > .cab .pgn').forEach((e) => { e.textContent = 1; }); f.querySelectorAll(':scope > .rod .pgn').forEach((e) => { e.textContent = pags.length; });
-    W.desenhaTinta(); W.regua();
+    W.desenhaTinta(); W.regua(); W.orto.pinta();
     const sp = $('paginas'); if (sp) { const pal = W.norm([...c.querySelectorAll('p')].map((p) => p.textContent).join(' ')); sp.textContent = `Página ${paginaDoCursor()} de ${pags.length}   ·   ${pal ? pal.split(' ').length : 0} palavras`; }
   };
   const paginaDoCursor = () => { const p = W.par(); if (!p || !W.corpo().contains(p)) return 1; return W.paginaDe(p); };
@@ -302,18 +302,19 @@
   const caminho = () => { const r = W.R, c = W.corpo(); if (!r || !c.contains(r.startContainer)) return null; const v = [r.startOffset]; let n = r.startContainer; while (n !== c) { v.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return v; };
   const volta = (v) => { if (!v) return; let n = W.corpo(); const o = v[v.length - 1]; for (const i of v.slice(0, -1)) { if (!n.childNodes[i]) break; n = n.childNodes[i]; } try { W.caret(n, Math.min(o, n.nodeType === 3 ? n.length : n.childNodes.length)); } catch (e) { /* sem cursor */ } };
   const empilha = () => { const j = JSON.stringify(W.D()), p = pilha[S.id] = pilha[S.id] || []; if (!p.length || p[p.length - 1].j !== j) { p.push({ j, c: caminho() }); if (p.length > 80) p.shift(); refaz[S.id] = []; } };
-  const fecha = () => { clearTimeout(tm); tm = null; if (!document.querySelector('.folha')) return; document.querySelectorAll('.err').forEach((e) => { if (e.textContent !== e.dataset.o) e.classList.remove('err'); }); W.captura(); empilha(); W.salvar(); W.avaliar(); };
+  const fecha = () => { clearTimeout(tm); tm = null; if (!document.querySelector('.folha')) return; document.querySelectorAll('#folhas .err').forEach((e) => { if (e.textContent !== e.dataset.o) e.classList.remove('err'); }); W.captura(); empilha(); W.salvar(); W.avaliar(); };
   W.fechar = () => { if (tm) fecha(); };
   W.mudou = (dig) => { if (!dig) W.pintarTudo(); else { const p = W.par(); if (p) W.pintar(p); } W.layout(); if (W.estadoFaixa) W.estadoFaixa(); clearTimeout(tm); if (dig) tm = setTimeout(fecha, 350); else { fecha(); } };
   W.desfazer = () => { W.fechar(); const p = pilha[S.id] || []; if (p.length < 2) return W.aviso('Nada para desfazer.'); (refaz[S.id] = refaz[S.id] || []).push(p.pop()); aplica(p[p.length - 1]); };
   W.refazer = () => { const q = refaz[S.id] || []; if (!q.length) return W.aviso('Nada para refazer.'); const x = q.pop(); pilha[S.id].push(x); aplica(x); };
   const aplica = (x) => { S.docs[S.id] = JSON.parse(x.j); W.montar(); volta(x.c); W.salvar(); W.avaliar(); W.estadoFaixa(); };
   const chave = () => 'simulador-texto-aula' + S.aula;
-  W.salvar = () => { const s = $('savestate'); try { localStorage.setItem(chave(), JSON.stringify({ v: VERSAO, docs: S.docs, nome: S.nome, id: S.id })); s.textContent = '● Salvo neste navegador'; s.classList.remove('fail'); } catch (e) { s.textContent = '● Não foi possível salvar'; s.classList.add('fail'); } };
+  // Temas com dados pessoais (privado) ficam só no sessionStorage, que some quando o navegador é fechado: os computadores do laboratório são compartilhados.
+  W.salvar = () => { const s = $('savestate'); try { const d = {}, pv = {}; W.AULAS[S.aula].temas.forEach((t) => { (t.privado ? pv : d)[t.id] = S.docs[t.id]; }); localStorage.setItem(chave(), JSON.stringify({ v: VERSAO, docs: d, nome: S.nome, id: S.id })); if (Object.keys(pv).length) sessionStorage.setItem(chave(), JSON.stringify({ v: VERSAO, docs: pv })); s.textContent = pv[S.id] ? '● Guardado só até fechar o navegador' : '● Salvo neste navegador'; s.classList.remove('fail'); } catch (e) { s.textContent = '● Não foi possível salvar'; s.classList.add('fail'); } };
   W.carregar = (aula) => {
-    S.aula = aula; S.docs = {}; S.ini = {}; const A = W.AULAS[aula]; let salvo = null;
-    try { salvo = JSON.parse(localStorage.getItem(chave())); } catch (e) { /* sem dados salvos */ }
-    A.temas.forEach((t) => { S.ini[t.id] = W.ler(t.doc()); S.docs[t.id] = salvo && salvo.v === VERSAO && salvo.docs[t.id] ? salvo.docs[t.id] : t.doc(); });
+    S.aula = aula; S.docs = {}; S.ini = {}; const A = W.AULAS[aula]; let salvo = null, priv = null;
+    try { salvo = JSON.parse(localStorage.getItem(chave())); priv = JSON.parse(sessionStorage.getItem(chave())); } catch (e) { /* sem dados salvos */ }
+    A.temas.forEach((t) => { S.ini[t.id] = W.ler(t.doc()); const g = t.privado ? priv : salvo; S.docs[t.id] = g && g.v === VERSAO && g.docs[t.id] ? g.docs[t.id] : t.doc(); if (t.orto && priv) W.orto.carregar(); });
     S.nome = (salvo && salvo.nome) || ''; return salvo && salvo.v === VERSAO ? salvo.id : null;
   };
   W.avaliarTema = (t) => { const T = W.ler(S.docs[t.id]); T.etqTexto = S.docs[t.id].etq && S.docs[t.id].etq.texto; t.exs.forEach((e) => { const antes = S.res[e.n], r = W.corrigir(e, T, S.ini[t.id]); S.res[e.n] = r; if (antes && antes[0] !== 'ok' && r[0] === 'ok' && W.parabens) W.parabens(e); }); };
