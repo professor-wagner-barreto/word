@@ -12,6 +12,33 @@
   // tabela cujo texto da 1ª célula (ou qualquer célula) contém t
   const achaTab = (T, t) => T.tabs.find((x) => x.rows.some((r) => r.some((c) => c.t.includes(t))));
 
+  // ---------- currículo: leitura e regras dos campos ----------
+  const cvCampo = (T, r) => { const p = T.pars.find((x) => x.nt.startsWith(r)); return p ? W.norm(p.nt.slice(r.length)) : null; }; // null = o rótulo foi apagado
+  const CV_SEC = ['Objetivo', 'Formação', 'Experiência', 'Cursos e conhecimentos'];
+  const cvSecao = (T, s) => { const t = T.pars.map((p) => p.nt), i = t.indexOf(s); if (i < 0) return []; const o = []; for (let k = i + 1; k < t.length && !CV_SEC.includes(t[k]); k++) if (t[k]) o.push(t[k]); return o; };
+  const vago = (x) => !x || /[[\]]/.test(x); // vazio ou ainda com colchete
+  const cvFalta = (v, nomes) => { const a = nomes.filter((_, i) => v[i] === null); if (a.length) return `o rótulo de ${a[0]} foi apagado. Use Ctrl+Z ou escreva de novo`; const f = nomes.filter((_, i) => vago(v[i])); return f.length ? (v.some((x) => x && /[[\]]/.test(x) && !/^\[[^\]]*\]$/.test(x)) ? 'apague os colchetes de: ' : 'falta preencher: ') + f.join(', ') : ''; };
+  const maiusc = (x) => /^\P{L}*\p{Lu}/u.test(x), letras = (x) => (x.match(/\p{L}/gu) || []).length;
+  const palavras = (x) => (x.match(/[\p{L}\d]+/gu) || []).length;
+  const nomeProprio = (x) => x.split(' ').every((q) => /^(d[aeo]s?|e|di|du|del|von|van)$/.test(q) || /^\p{Lu}/u.test(q));
+  const UF = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+  const DDD = /^(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])$/;
+  const cvDados = (T) => { const t = T.pars.map((p) => p.nt).filter(Boolean); return [/^(Cidade e estado:|Objetivo$)/.test(t[0] || '') ? '' : t[0] || '', cvCampo(T, 'Cidade e estado:'), cvCampo(T, 'Telefone:'), cvCampo(T, 'E-mail:'), t.some((x) => /\d{3}\.\d{3}\.\d{3}-?\d{2}/.test(x))]; };
+  const cvErroDados = (v) => {
+    const f = cvFalta(v.slice(0, 4), ['nome completo', 'cidade e estado', 'telefone', 'e-mail']); if (f) return f; const [n, c, t, e, cpf] = v;
+    if (!/^[\p{L}\p{M}'’.\- ]+$/u.test(n) || n.split(' ').filter((q) => letras(q) > 1).length < 2) return 'escreva o nome e o sobrenome, só com letras';
+    if (!nomeProprio(n)) return 'no nome, comece cada parte com letra maiúscula';
+    const m = c.match(/^(.+?)\s*[-–/,]\s*([A-Za-z]{2})$/); if (!m || letras(m[1]) < 3) return 'escreva a cidade e a sigla do estado. Exemplo: Campo Mourão - PR';
+    if (!UF.includes(m[2])) return UF.includes(m[2].toUpperCase()) ? 'a sigla do estado fica em maiúsculas' : 'confira a sigla do estado'; if (!nomeProprio(m[1])) return 'o nome da cidade começa com letra maiúscula';
+    const d = t.replace(/\D/g, ''); if (!/^[\d\s().+-]+$/.test(t) || !/^(\d{2})(9\d{8}|[2-5]\d{7})$/.test(d) || !DDD.test(d.slice(0, 2)) || /^(\d)\1+$/.test(d.slice(3))) return 'confira o telefone: DDD e número, como (44) 91234-5678';
+    if (!/^[A-Za-z0-9](?:[A-Za-z0-9._%+-]*[A-Za-z0-9_])?@[A-Za-z0-9](?:[A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/.test(e) || /\.\./.test(e)) return 'confira o e-mail: sem espaços e sem acentos, como nome@exemplo.com';
+    return cpf ? 'tire o CPF: ele não vai no currículo' : '';
+  };
+  const cvFrase = (x, min, nome) => (vago(x) ? `falta preencher: ${nome}` : palavras(x) < min ? `escreva mais no campo ${nome}: pelo menos ${min} palavras` : !maiusc(x) || /[.!?]\s+\p{Ll}/u.test(x) ? `no campo ${nome}, comece cada frase com letra maiúscula` : !/[.!]$/.test(x) ? `no campo ${nome}, termine a frase com ponto final` : '');
+  const cvErroForm = (v) => cvFalta(v, ['escola', 'série ou curso', 'situação']) || (letras(v[0]) < 4 ? 'escreva o nome completo da escola' : !maiusc(v[0]) ? 'o nome da escola começa com letra maiúscula' : letras(v[1]) < 3 ? 'escreva a série ou o curso. Exemplo: 2ª série do Ensino Médio' : !/cursando|andamento|conclu|complet|trancad|interromp/i.test(v[2]) ? 'na situação, escreva cursando ou concluído' : !/\b(19[4-9]|20[0-4])\d\b/.test(v[2]) ? 'na situação, escreva também o ano com 4 números' : '');
+  const cvErroExp = (v) => cvFalta(v, ['atividade', 'local', 'período', 'o que fiz']) || (letras(v[0]) < 4 ? 'explique melhor a atividade' : !maiusc(v[0]) ? 'comece a atividade com letra maiúscula' : letras(v[1]) < 3 ? 'escreva o nome do local' : !maiusc(v[1]) ? 'o local começa com letra maiúscula' : !/\b(19[4-9]|20[0-4])\d\b/.test(v[2]) ? 'no período, escreva o ano com 4 números. Exemplo: março a junho de 2025' : cvFrase(v[3], 4, 'O que fiz'));
+  const cvErroCursos = (v) => (v.length < 3 || v.some(vago) ? `falta preencher: ${Math.max(3 - v.length, 0) + v.filter(vago).length} de 3 itens` : v.some((x) => letras(x) < 3) ? 'escreva o nome de cada curso ou conhecimento' : v.some((x) => !maiusc(x)) ? 'comece cada item com letra maiúscula' : new Set(v.map(S)).size < v.length ? 'há itens repetidos' : '');
+
   // ======================================================= AULA 1
   const aula1 = {
     n: 1, titulo: 'Aula 1 · Conhecendo o Word e as suas abas', arq: 'Word1',
@@ -267,6 +294,47 @@
             v: (T) => [T.imgs, T.fmt('vagas limitadas', 'hl')], ok: (v) => v[0] >= 1 && v[1] === 'FFFF00', dica: (v) => (v[0] < 1 ? 'falta a imagem' : 'falta o realce amarelo em "vagas limitadas"') },
         ],
         doc: () => W.docNovo(P('Oficina de Currículo') + P('Aprenda a montar um currículo claro e bem apresentado, com a ajuda do Word. A oficina é gratuita, com vagas limitadas, e acontece no laboratório de informática.') + P('Passos da oficina:') + P('Escolha o modelo') + P('Preencha os dados') + P('Revise e imprima') + P('')),
+      },
+      {
+        id: 'CV', nome: 'Currículo', titulo: 'Desafio final: o seu currículo', privado: true, orto: true, campos: true,
+        tempo: 'Tempo sugerido: 30 min · Preencha o modelo com as suas informações.',
+        conceitos: [
+          ['Como preencher', [
+            'Clique num campo entre colchetes, como [nome completo], e digite: o texto do campo some. A tecla Tab leva ao próximo campo.',
+            'Mantenha os rótulos, como "Telefone:". Não deixe nenhum colchete no final.',
+            'Sublinhado vermelho: clique com o botão direito para ver sugestões. Se for um nome próprio ou uma palavra certa, use Ignorar.',
+          ]],
+          ['O que vai num currículo', [
+            'Telefone e e-mail que você usa de verdade. Prefira um e-mail com o seu nome.',
+            'Sem emprego anterior? Conte um trabalho da escola, um projeto ou uma ajuda voluntária.',
+            'Não coloque CPF, RG nem o endereço completo. Só escreva o que for verdade.',
+          ]],
+          ['O que a correção confere', [
+            'Se todos os campos foram preenchidos, o formato do telefone e do e-mail, as maiúsculas, a pontuação e as palavras que não estão no dicionário.',
+            'Ela não sabe se a informação é verdadeira nem encontra todo erro de concordância. Leia em voz alta e peça para alguém revisar.',
+          ]],
+        ],
+        exs: [
+          { n: 'D.5', nome: 'Dados pessoais', txt: ['Preencha nome completo, cidade e estado, telefone com DDD e e-mail.', 'Exemplo de cidade: Campo Mourão - PR.'],
+            v: (T) => cvDados(T), ok: (v) => !cvErroDados(v), dica: (v) => cvErroDados(v) },
+          { n: 'D.6', nome: 'Objetivo', txt: ['Escreva uma ou duas frases sobre a vaga que você procura. Comece com maiúscula e termine com ponto.'],
+            v: (T) => cvSecao(T, 'Objetivo').join(' '), ok: (v) => !cvFrase(v, 6, 'Objetivo'), dica: (v) => cvFrase(v, 6, 'Objetivo') },
+          { n: 'D.7', nome: 'Formação', txt: ['Preencha a escola, a série ou curso e a situação (cursando ou concluído, com o ano).'],
+            v: (T) => ['Escola:', 'Série ou curso:', 'Situação:'].map((r) => cvCampo(T, r)), ok: (v) => !cvErroForm(v), dica: (v) => cvErroForm(v) },
+          { n: 'D.8', nome: 'Experiência', txt: ['Preencha a atividade, o local, o período e o que você fez.', 'Vale trabalho, projeto da escola ou voluntariado.'],
+            v: (T) => ['Atividade:', 'Local:', 'Período:', 'O que fiz:'].map((r) => cvCampo(T, r)), ok: (v) => !cvErroExp(v), dica: (v) => cvErroExp(v) },
+          { n: 'D.9', nome: 'Cursos e conhecimentos', txt: ['Preencha os três itens da lista. Exemplo: Word básico.'],
+            v: (T) => cvSecao(T, 'Cursos e conhecimentos'), ok: (v) => !cvErroCursos(v), dica: (v) => cvErroCursos(v) },
+          { n: 'D.10', nome: 'Escrita correta', txt: ['Com tudo preenchido, corrija o que estiver sublinhado em vermelho.', 'Você também pode usar Revisão > Ortografia e Gramática.'],
+            v: (T) => { const t = T.pars.map((p) => p.nt).filter(Boolean); return { falta: t.some((x) => /[[\]]/.test(x)) || t.length < 15, e: t.slice(1).filter((x) => !W.orto.pula.test(x)).flatMap((x) => W.orto.erros(x, T.ign).map((q) => (q.tipo === 'esp' ? 'espaço na pontuação' : q.w))), d: W.orto.estado }; },
+            ok: (v) => !v.falta && !v.e.length && v.d === 'pronto', pend: (v) => v.d !== 'falhou' && !v.e.length,
+            dica: (v) => (v.d === 'falhou' ? 'não consegui carregar o dicionário. Recarregue a página' : 'confira: ' + [...new Set(v.e)].slice(0, 6).join(', ')) },
+        ],
+        doc: () => { const c = (r, t) => P(`<span style="font-weight: bold;">${r}</span>&nbsp;[${t}]`, 'data-sa="2"'), D = W.docNovo(P('[nome completo]', TT) + c('Cidade e estado:', 'cidade - UF') + c('Telefone:', 'DDD e número') + c('E-mail:', 'seu e-mail')
+          + P('Objetivo', T1) + P('[a vaga que você procura e o que quer aprender]')
+          + P('Formação', T1) + c('Escola:', 'nome da escola') + c('Série ou curso:', 'série ou curso') + c('Situação:', 'cursando ou concluído, com o ano')
+          + P('Experiência', T1) + c('Atividade:', 'trabalho, projeto da escola ou voluntariado') + c('Local:', 'onde foi') + c('Período:', 'mês e ano') + c('O que fiz:', 'conte em uma frase')
+          + P('Cursos e conhecimentos', T1) + [1, 2, 3].map((i) => P(`[curso ou conhecimento ${i}]`, 'data-li="bullet"')).join('')); D.pg.m = [2, 2.5, 2, 2.5]; return D; },
       },
     ],
   };
