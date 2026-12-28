@@ -6,7 +6,8 @@
 <title>Simulador de Texto · WBarreto</title>
 <meta name="description" content="Simulador de editor de texto no navegador, no padrão do Word, com correção automática dos exercícios.">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/app.css">
+<link rel="preload" href="/padrao/fontes/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=6">
 </head>
 <body>
 <div id="app">
@@ -17,12 +18,15 @@
     <span class="docname" id="docname">Carregando…</span>
     <span class="savestate" id="savestate" title="Seu trabalho fica salvo neste navegador">● Salvo neste navegador</span>
     <span class="grow"></span>
+    <button type="button" class="anda" id="anda" title="Ver o progresso da aula"><span class="trilho"><i></i></span><span id="andatx"></span></button>
+    <button type="button" class="topbtn prox" id="prox" title="Ir para o próximo exercício que falta fazer">Próximo exercício ›</button>
     <nav class="aulas"><a href="?aula=1" id="lnk1">Aula 1</a><a href="?aula=2" id="lnk2">Aula 2</a></nav>
     <a class="topbtn" href="../">Site do curso</a>
     <a class="topbtn" href="https://professor-wagner-barreto.github.io/" title="Página inicial do professor">← Página inicial</a>
   </header>
   <div class="ribbon">
     <div class="rtabs" id="rtabs" role="tablist"></div>
+    <button type="button" class="recolhe" id="recolhe" aria-controls="rbody" aria-expanded="true"></button>
     <div class="rbody" id="rbody"></div>
   </div>
   <div class="main" id="main">
@@ -49,13 +53,13 @@
 <div id="toast" role="status"></div>
 <noscript><p style="padding:20px">O simulador precisa de JavaScript ativado.</p></noscript>
 <script src="vendor/jszip.min.js"></script>
-<script src="js/modelo.js"></script>
-<script src="js/imagens.js"></script>
-<script src="js/aulas.js"></script>
-<script src="js/editor.js"></script>
-<script src="js/ortografia.js"></script>
-<script src="js/comandos.js"></script>
-<script src="js/docx-escrever.js"></script>
-<script src="js/tela.js"></script>
+<script src="js/modelo.js?v=6"></script>
+<script src="js/imagens.js?v=6"></script>
+<script src="js/aulas.js?v=6"></script>
+<script src="js/editor.js?v=6"></script>
+<script src="js/ortografia.js?v=6"></script>
+<script src="js/comandos.js?v=6"></script>
+<script src="js/docx-escrever.js?v=6"></script>
+<script src="js/tela.js?v=6"></script>
 </body>
 </html>
